@@ -22,6 +22,10 @@ window.APP_CONFIG = {
   phase8StartsAt: "2026-10-16T11:00:00+07:00",
   /** Giai đoạn 9 bắt đầu lúc 11:00 ngày 01/11/2026 — giờ Việt Nam (UTC+7) */
   phase9StartsAt: "2026-11-01T11:00:00+07:00",
+  /** Giai đoạn 10 bắt đầu lúc 11:00 ngày 16/11/2026 — giờ Việt Nam (UTC+7) */
+  phase10StartsAt: "2026-11-16T11:00:00+07:00",
+  /** Giai đoạn 11 bắt đầu lúc 11:00 ngày 01/12/2026 — giờ Việt Nam (UTC+7) */
+  phase11StartsAt: "2026-12-01T11:00:00+07:00",
   /** true = toàn bộ giai đoạn hiển thị Đã kết thúc và hiện popup sự kiện đã khép lại */
   allPhasesEnded: true,
 };
