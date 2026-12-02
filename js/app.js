@@ -3,6 +3,7 @@ const API_BASE = config.apiBase || "";
 const LIMIT = config.leaderboardLimit || 100;
 const REFRESH = config.refreshIntervalMs || 60_000;
 const MAINTENANCE_MODE = config.maintenanceMode === true;
+const EVENT_ENDED = config.allPhasesEnded === true;
 const PHASE_START_AT = [
   config.leaderboardOpensAt || "2026-07-01T11:00:00+07:00",
   config.phase2StartsAt || "2026-07-16T11:00:00+07:00",
@@ -53,6 +54,13 @@ function renderMaintenanceNotice() {
     stopAutoScroll(el);
     el.innerHTML = maintenanceNoticeHtml();
   });
+}
+
+function initEndedModal() {
+  const modal = $("ended-modal");
+  if (!modal || !EVENT_ENDED || MAINTENANCE_MODE) return;
+  modal.classList.remove("hidden");
+  document.body.classList.add("maint-open");
 }
 
 function initMaintenanceModal() {
@@ -342,7 +350,19 @@ function refreshAutoScroll() {
   if (lastBoardRows) renderRows(lastBoardRows);
 }
 
+function renderEventEndedNotice() {
+  document.querySelectorAll(".lb-tbody").forEach((el) => {
+    stopAutoScroll(el);
+    el.innerHTML = '<div class="lb-state">Sự kiện đã kết thúc.</div>';
+  });
+}
+
 async function loadBoard() {
+  if (EVENT_ENDED) {
+    renderEventEndedNotice();
+    return;
+  }
+
   if (isMaintenanceMode()) {
     renderMaintenanceNotice();
     return;
@@ -422,6 +442,11 @@ function initModal() {
       result.className = "modal-result err";
       return;
     }
+    if (EVENT_ENDED) {
+      result.textContent = "Sự kiện đã kết thúc.";
+      result.className = "modal-result err";
+      return;
+    }
     result.textContent = "Đang tra cứu...";
     result.className = "modal-result loading";
     try {
@@ -455,11 +480,12 @@ document.addEventListener("click", (e) => {
   btn.closest(".canvas")?.querySelector(".tab[data-tab='content']")?.click();
 });
 
+initEndedModal();
 initMaintenanceModal();
 initModal();
 loadBoard();
 scheduleLeaderboardOpen();
-if (!isMaintenanceMode()) {
+if (!isMaintenanceMode() && !EVENT_ENDED) {
   setInterval(loadBoard, REFRESH);
 }
 

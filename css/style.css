@@ -1201,6 +1201,67 @@ body {
   box-shadow: 0 6px 16px rgba(250, 153, 38, 0.55);
 }
 
+/* Popup sự kiện đã kết thúc */
+.ended-modal {
+  z-index: 1001;
+}
+
+.ended-box {
+  max-width: 440px;
+  padding-bottom: 8px;
+  border: 2px solid #ff7f3c;
+  background: linear-gradient(180deg, #fff8ef 0%, #fff 48%);
+  box-shadow: 0 22px 48px rgba(188, 19, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.ended-head {
+  background: linear-gradient(180deg, #ffe7c2 0%, rgba(255, 231, 194, 0.2) 100%);
+  border-bottom: none;
+  padding-bottom: 28px;
+}
+
+.ended-pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fbbb63 0%, #bc1312 100%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgba(188, 19, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ended-head h3 {
+  background: linear-gradient(180deg, #fbbb63 0%, #bc1312 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ended-sub {
+  max-width: 340px;
+  margin: 0 auto;
+  line-height: 1.65;
+  color: #5c3b22;
+}
+
+.ended-sub strong,
+.ended-sub .brand-gk,
+.ended-sub .brand-88 {
+  color: #fa9926;
+}
+
+.ended-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fa9926;
+}
+
 /* Popup bảo trì / nâng cấp hệ thống */
 .maint-modal {
   z-index: 1000;
